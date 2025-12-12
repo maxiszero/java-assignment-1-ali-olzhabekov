@@ -1,29 +1,88 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
 public class Main {
+
     public static void main(String[] args) {
 
-        // Create students
-        Student s1 = new Student("Andrei", 20, "ST101");
-        Student s2 = new Student("Marat", 21, "ST102");
+        Scanner scanner = new Scanner(System.in);
 
-        // Create teachers
-        Teacher t1 = new Teacher("Ivan Petrov", "Mathematics", 10);
+        ArrayList<Student> students = new ArrayList<>();
 
-        // Create institution
-        Institution inst = new Institution("Astana College", "Astana city", 5);
+        // Pre-added students (можешь удалить)
+        students.add(new Student("Andrei", 20, "ST101"));
+        students.add(new Student("Marat", 21, "ST102"));
 
-        // Output
-        System.out.println(s1);
-        System.out.println(s2);
-        System.out.println(t1);
-        System.out.println(inst);
+        Teacher t1 = new Teacher("Ivan Petrov", "Java Programming", 10);
+        Course javaCourse = new Course("Java Programming", t1);
 
-        // Methods
-        s1.study();
-        t1.teach();
-        inst.info();
+        while (true) {
+            System.out.println("\n===== МЕНЮ =====");
+            System.out.println("1. Добавить студента");
+            System.out.println("2. Записать студента на Java курс");
+            System.out.println("3. Показать всех студентов");
+            System.out.println("4. Показать список студентов на Java курсе");
+            System.out.println("5. Выйти");
+            System.out.print("Выберите пункт: ");
 
-        // Comparison
-        System.out.println("\nComparing students:");
-        System.out.println("Are IDs equal? " + s1.getStudentId().equals(s2.getStudentId()));
+            int choice = scanner.nextInt();
+            scanner.nextLine(); // убрать лишний Enter
+
+            switch (choice) {
+
+                case 1: // Добавить студента
+                    System.out.print("Введите имя студента: ");
+                    String name = scanner.nextLine();
+
+                    System.out.print("Введите возраст студента: ");
+                    int age = scanner.nextInt();
+                    scanner.nextLine();
+
+                    String newId = "ST" + (100 + students.size() + 1);
+
+                    Student newStudent = new Student(name, age, newId);
+                    students.add(newStudent);
+
+                    System.out.println("Студент добавлен: " + newStudent);
+                    break;
+
+                case 2: // Записать на курс
+                    System.out.print("Введите имя студента для записи: ");
+                    String nameToEnroll = scanner.nextLine();
+
+                    Student found = null;
+                    for (Student s : students) {
+                        if (s.getName().equalsIgnoreCase(nameToEnroll)) {
+                            found = s;
+                            break;
+                        }
+                    }
+
+                    if (found != null) {
+                        javaCourse.addStudent(found);
+                    } else {
+                        System.out.println("Студент не найден!");
+                    }
+                    break;
+
+                case 3: // Показать всех студентов
+                    System.out.println("\n--- Список студентов ---");
+                    for (Student s : students) {
+                        System.out.println(s);
+                    }
+                    break;
+
+                case 4: // Показать студентов курса
+                    javaCourse.showStudents();
+                    break;
+
+                case 5: // Выход
+                    System.out.println("Завершение программы...");
+                    return;
+
+                default:
+                    System.out.println("Неверный пункт меню!");
+            }
+        }
     }
 }
